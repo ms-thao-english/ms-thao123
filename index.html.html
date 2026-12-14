@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Tập Lượng Từ (Quantifiers) - Global Success</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Nunito & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti for Celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f0f7ff;
+            background-image: radial-gradient(#bfdbfe 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.1), 0 8px 10px -6px rgba(59, 130, 246, 0.05);
+        }
+        .word-chip {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            user-select: none;
+        }
+        .word-chip:active {
+            transform: scale(0.95);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        @keyframes pulse-border {
+            0%, 100% { border-color: #3b82f6; }
+            50% { border-color: #93c5fd; }
+        }
+        .selected-chip {
+            animation: pulse-border 1.5s infinite;
+            ring: 3px solid #93c5fd;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen pb-24">
+
+    <!-- Toast Notification Container (Replaces alert) -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Header Banner -->
+    <header class="bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-4xl mx-auto px-4 py-3 sm:py-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 sm:w-12 sm:h-12 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center text-xl sm:text-2xl shadow-inner">
+                    📚
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold uppercase tracking-wider bg-amber-400 text-slate-900 px-2 py-0.5 rounded-full">Global Success</span>
+                        <span class="text-xs text-blue-100 hidden sm:inline">Tiểu học & THCS</span>
+                    </div>
+                    <h1 class="font-display font-extrabold text-lg sm:text-2xl leading-tight">Lượng Từ (Quantifiers)</h1>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <!-- Toggle Cheat Sheet Button -->
+                <button onclick="toggleCheatSheet()" class="bg-white/15 hover:bg-white/25 active:bg-white/30 text-white font-semibold text-xs sm:text-sm px-3 py-2 rounded-xl transition flex items-center gap-1.5 border border-white/20">
+                    <i class="fa-solid fa-lightbulb text-amber-300"></i>
+                    <span>Bảng tóm tắt</span>
+                </button>
+                <!-- Share Link Button -->
+                <button onclick="shareQuiz()" class="bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 text-white font-semibold text-xs sm:text-sm px-3 py-2 rounded-xl transition flex items-center gap-1.5 shadow-sm">
+                    <i class="fa-solid fa-share-nodes"></i>
+                    <span class="hidden sm:inline">Chia sẻ</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Collapsible Cheat Sheet Modal/Drawer -->
+    <div id="cheat-sheet" class="hidden max-w-4xl mx-auto px-4 mt-4 transition-all duration-300">
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-amber-300 card-shadow relative">
+            <div class="flex items-center justify-between mb-4 border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">💡</span>
+                    <h2 class="font-display font-extrabold text-lg sm:text-xl text-slate-800">Bảng Tổng Hợp Lượng Từ (Quantifiers)</h2>
+                </div>
+                <button onclick="toggleCheatSheet()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                <table class="w-full text-xs sm:text-sm text-center border-collapse">
+                    <thead>
+                        <tr class="bg-blue-50 text-slate-700 font-bold">
+                            <th class="p-2.5 border-b border-r border-slate-200 text-left">Lượng từ</th>
+                            <th class="p-2.5 border-b border-r border-slate-200">N<sub>s</sub> (Số ít - Phụ âm)</th>
+                            <th class="p-2.5 border-b border-r border-slate-200">N<sub>s</sub> (u,e,o,a,i)</th>
+                            <th class="p-2.5 border-b border-r border-slate-200">N<sub>p</sub> (Số nhiều)</th>
+                            <th class="p-2.5 border-b border-r border-slate-200">N<sub>u</sub> (Không đếm được)</th>
+                            <th class="p-2.5 border-b border-r border-slate-200 bg-emerald-50/70">Khẳng định (+)</th>
+                            <th class="p-2.5 border-b border-r border-slate-200 bg-rose-50/70">Phủ định (-)</th>
+                            <th class="p-2.5 border-b border-r border-slate-200 bg-amber-50/70">Câu hỏi (?)</th>
+                            <th class="p-2.5 border-b border-slate-200 bg-purple-50/70">Lời mời (Would you like)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                        <tr>
+                            <td class="p-2 font-bold text-left bg-slate-50 border-r">a</td>
+                            <td class="p-2 border-r text-emerald-600 font-bold">✓</td>
+                            <td class="p-2 border-r text-rose-400">✕</td>
+                            <td class="p-2 border-r text-rose-400">✕</td>
+                            <td class="p-2 border-r text-rose-400">✕</td>
+                            <td class="p-2 border-r text-emerald-600">✓</td>
+                            <td class="p-2 border-r text-emerald-600">✓</td>
+                            <td class="p-2 border-r text-emerald-600">✓</td>
+                            <td class="p-2 text-emerald-600">✓</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2 font-bold text-left bg-slate-50 border-r">an</td>
+                            <td class="p-2 border-r text-rose-400">✕</td>
+                            <td class="p-2 border-r text-emerald-600 font-bold">✓</td>
+                            <td class="p-2 border-r text-rose-400">✕</td>
+                            <td class="p-2 border-r text-rose-400">✕</td>
+                            <td class="p-2 border-r text-emerald-600">✓</td>
+                            <td class="p-2 border-r text-emerald-600">✓</td>
+                            <td class="p-2 border-r text-emerald-600">✓</td>
+                            <td class="p-2 text-emerald-600">✓</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2 font-bold text-left bg-slate-50 border-r">some</td>
+                            <td class="p-2 border-r text-rose-400">✕</td>
+                            <td class="p-2 border-r text-rose-400">✕</td>
+                            <td class="p-2 border-r text-emerald-600 font-bold">✓</td>
+                            <td class="p-2 border-r text-emerald-600 font-bold">✓</td>
+                            <td class="p-2 border-r text-emerald-600 font-bold">✓</td>
+                            <td class="p-2 border-r text-rose-400">✕</td>
+                            <td class="p-2 border-r text-rose-400">✕</td>
+                            <td class="p-2 text-emerald-600 font-bold">✓</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2 font-bold text-left bg-slate-50 border-r">any</td>
+                            <td class="p-2 border-r text-rose-400">✕</td>
+                            <td class="p-2 border-r text-rose-400">✕</td>
+                            <td class="p-2 border-r text-emerald-600 font-bold">✓</td>
+                            <td class="p-2 border-r text-emerald-600 font-bold">✓</td>
+                            <td class="p-2 border-r text-rose-400">✕</td>
+                            <td class="p-2 border-r text-emerald-600 font-bold">✓</td>
+                            <td class="p-2 border-r text-emerald-600 font-bold">✓</td>
+                            <td class="p-2 text-rose-400">✕</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2 font-bold text-left bg-slate-50 border-r">a few</td>
+                            <td class="p-2 border-r text-rose-400">✕</td>
+                            <td class="p-2 border-r text-rose-400">✕</td>
+                            <td class="p-2 border-r text-emerald-600 font-bold">✓</td>
+                            <td class="p-2 border-r text-rose-400">✕</td>
+                            <td class="p-2 border-r text-emerald-600">✓</td>
+                            <td class="p-2 border-r text-emerald-600">✓</td>
+                            <td class="p-2 border-r text-emerald-600">✓</td>
+                            <td class="p-2 text-emerald-600">✓</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2 font-bold text-left bg-slate-50 border-r">a little</td>
+                            <td class="p-2 border-r text-rose-400">✕</td>
+                            <td class="p-2 border-r text-rose-400">✕</td>
+                            <td class="p-2 border-r text-rose-400">✕</td>
+                            <td class="p-2 border-r text-emerald-600 font-bold">✓</td>
+                            <td class="p-2 border-r text-emerald-600">✓</td>
+                            <td class="p-2 border-r text-emerald-600">✓</td>
+                            <td class="p-2 border-r text-emerald-600">✓</td>
+                            <td class="p-2 text-emerald-600">✓</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2 font-bold text-left bg-slate-50 border-r">a lot of / lots of</td>
+                            <td class="p-2 border-r text-rose-400">✕</td>
+                            <td class="p-2 border-r text-rose-400">✕</td>
+                            <td class="p-2 border-r text-emerald-600 font-bold">✓</td>
+                            <td class="p-2 border-r text-emerald-600 font-bold">✓</td>
+                            <td class="p-2 border-r text-emerald-600 font-bold">✓</td>
+                            <td class="p-2 border-r text-amber-500 text-xs">Ít dùng</td>
+                            <td class="p-2 border-r text-amber-500 text-xs">Ít dùng</td>
+                            <td class="p-2 text-emerald-600">✓</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2 font-bold text-left bg-slate-50 border-r">many</td>
+                            <td class="p-2 border-r text-rose-400">✕</td>
+                            <td class="p-2 border-r text-rose-400">✕</td>
+                            <td class="p-2 border-r text-emerald-600 font-bold">✓</td>
+                            <td class="p-2 border-r text-rose-400">✕</td>
+                            <td class="p-2 border-r text-amber-500 text-xs">Ít dùng</td>
+                            <td class="p-2 border-r text-emerald-600 font-bold">✓</td>
+                            <td class="p-2 border-r text-emerald-600 font-bold">✓</td>
+                            <td class="p-2 text-rose-400">✕</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2 font-bold text-left bg-slate-50 border-r">much</td>
+                            <td class="p-2 border-r text-rose-400">✕</td>
+                            <td class="p-2 border-r text-rose-400">✕</td>
+                            <td class="p-2 border-r text-rose-400">✕</td>
+                            <td class="p-2 border-r text-emerald-600 font-bold">✓</td>
+                            <td class="p-2 border-r text-amber-500 text-xs">Ít dùng</td>
+                            <td class="p-2 border-r text-emerald-600 font-bold">✓</td>
+                            <td class="p-2 border-r text-emerald-600 font-bold">✓</td>
+                            <td class="p-2 text-rose-400">✕</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="mt-3 text-xs text-slate-600 bg-amber-50 p-3 rounded-xl border border-amber-200 space-y-1">
+                <p><strong>💡 Mẹo ghi nhớ nhanh:</strong></p>
+                <ul class="list-disc list-inside space-y-0.5">
+                    <li><strong>an</strong> đứng trước danh từ đếm được số ít bắt đầu bằng nguyên âm (<strong>u, e, o, a, i</strong> - mẹo: <em>Uể Oải</em>).</li>
+                    <li><strong>some</strong> dùng trong câu khẳng định và lời mời/đề nghị lịch sự (<em>Would you like...? / Can I have...?</em>).</li>
+                    <li><strong>any</strong> dùng trong câu phủ định (<em>not</em>) và câu hỏi thông thường (<em>?</em>).</li>
+                    <li>Câu khẳng định ưu tiên dùng <strong>a lot of / lots of</strong> thay cho <em>many / much</em>.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="max-w-4xl mx-auto px-4 mt-6 space-y-8">
+
+        <!-- Student Info & Progress Card -->
+        <section class="bg-white rounded-3xl p-5 sm:p-6 card-shadow border border-blue-100">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="flex-1">
+                    <label for="student-name" class="block text-xs font-bold uppercase tracking-wider text-blue-600 mb-1.5">
+                        <i class="fa-solid fa-user-graduate mr-1"></i> Họ và tên học sinh
+                    </label>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input type="text" id="student-name" placeholder="Nhập họ tên của em (VD: Nguyễn Minh Anh - Lớp 5A)..." 
+                            class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none text-sm font-medium transition bg-slate-50 focus:bg-white">
+                    </div>
+                </div>
+                
+                <!-- Progress Indicator -->
+                <div class="bg-blue-50 rounded-2xl p-3.5 border border-blue-100 min-w-[200px]">
+                    <div class="flex items-center justify-between text-xs font-bold text-blue-800 mb-1.5">
+                        <span>Tiến độ hoàn thành</span>
+                        <span id="progress-text">0 / 36 câu</span>
+                    </div>
+                    <div class="w-full bg-blue-200 rounded-full h-2.5 overflow-hidden">
+                        <div id="progress-bar" class="bg-blue-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Result Summary Banner (Hidden until submitted) -->
+        <section id="result-banner" class="hidden bg-gradient-to-br from-indigo-600 via-blue-600 to-cyan-600 text-white rounded-3xl p-6 sm:p-8 card-shadow relative overflow-hidden">
+            <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-center md:text-left space-y-2">
+                    <div class="inline-flex items-center gap-2 bg-white/20 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+                        <i class="fa-solid fa-award text-amber-300"></i> Kết quả bài làm
+                    </div>
+                    <h2 id="result-student-name" class="font-display font-extrabold text-2xl sm:text-3xl">Chúc mừng em đã hoàn thành!</h2>
+                    <p id="result-feedback" class="text-blue-100 text-sm sm:text-base max-w-lg">Hãy xem lại giải thích chi tiết bên dưới mỗi câu để nắm vững kiến thức nhé!</p>
+                    
+                    <div class="pt-2 flex flex-wrap justify-center md:justify-start gap-3">
+                        <button onclick="resetQuiz()" class="bg-white text-blue-700 hover:bg-blue-50 font-bold text-sm px-5 py-2.5 rounded-xl shadow-md transition flex items-center gap-2">
+                            <i class="fa-solid fa-rotate-right"></i> Làm lại bài
+                        </button>
+                        <button onclick="copyResultSummary()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow-md transition flex items-center gap-2">
+                            <i class="fa-solid fa-copy"></i> Sao chép kết quả gửi giáo viên
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Score Circle -->
+                <div class="bg-white text-slate-800 rounded-3xl p-5 sm:p-6 shadow-xl flex flex-col items-center justify-center min-w-[180px] border-4 border-amber-300">
+                    <span class="text-xs font-bold uppercase text-slate-400 tracking-wider">Điểm số</span>
+                    <div class="flex items-baseline gap-1 my-1">
+                        <span id="score-ten" class="font-display font-black text-4xl sm:text-5xl text-blue-600">0.0</span>
+                        <span class="text-lg font-bold text-slate-400">/10</span>
+                    </div>
+                    <div id="score-raw" class="text-xs font-bold bg-slate-100 text-slate-600 px-3 py-1 rounded-full">
+                        Đúng 0/36 ý
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PHẦN 1: PHÂN LOẠI DANH TỪ (NOUNS CLASSIFICATION)          -->
+        <!-- ========================================================= -->
+        <section class="bg-white rounded-3xl p-5 sm:p-7 card-shadow border border-slate-100">
+            <div class="flex items-start gap-3 mb-4">
+                <div class="w-10 h-10 rounded-2xl bg-blue-100 text-blue-600 font-display font-extrabold text-lg flex items-center justify-center shrink-0">
+                    1
+                </div>
+                <div>
+                    <h2 class="font-display font-extrabold text-lg sm:text-xl text-slate-800">Phần 1: Phân loại danh từ (Nouns Classification)</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                        Kéo thả các từ bên dưới vào đúng cột nhóm danh từ, hoặc <strong>chạm vào từ</strong> rồi <strong>chạm vào cột</strong> tương ứng.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Word Bank -->
+            <div class="bg-slate-50 border-2 border-dashed border-slate-200 rounded-2xl p-4 mb-5">
+                <div class="text-xs font-bold uppercase text-slate-400 mb-2.5 flex items-center justify-between">
+                    <span><i class="fa-solid fa-layer-group mr-1"></i> Kho từ vựng (12 danh từ)</span>
+                    <span id="p1-remaining" class="text-blue-600">Còn lại: 12 từ</span>
+                </div>
+                <div id="word-bank" ondragover="allowDrop(event)" ondrop="dropWord(event, 'bank')" class="flex flex-wrap gap-2 min-h-[48px]">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- 3 Drop Columns -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Column Ns -->
+                <div onclick="handleBucketClick('Ns')" ondragover="allowDrop(event)" ondrop="dropWord(event, 'Ns')" 
+                    class="bucket-zone bg-emerald-50/60 hover:bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 transition cursor-pointer flex flex-col min-h-[190px]">
+                    <div class="flex items-center justify-between border-b border-emerald-200 pb-2 mb-3">
+                        <div>
+                            <span class="inline-block bg-emerald-600 text-white text-xs font-bold px-2 py-0.5 rounded-md mb-1">Nhóm N<sub>s</sub></span>
+                            <h3 class="font-display font-bold text-sm text-emerald-900">Đếm được số ít</h3>
+                        </div>
+                        <span class="text-xl">🍎</span>
+                    </div>
+                    <div id="bucket-Ns" class="flex flex-wrap gap-2 flex-1 content-start"></div>
+                </div>
+
+                <!-- Column Np -->
+                <div onclick="handleBucketClick('Np')" ondragover="allowDrop(event)" ondrop="dropWord(event, 'Np')" 
+                    class="bucket-zone bg-amber-50/60 hover:bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 transition cursor-pointer flex flex-col min-h-[190px]">
+                    <div class="flex items-center justify-between border-b border-amber-200 pb-2 mb-3">
+                        <div>
+                            <span class="inline-block bg-amber-600 text-white text-xs font-bold px-2 py-0.5 rounded-md mb-1">Nhóm N<sub>p</sub></span>
+                            <h3 class="font-display font-bold text-sm text-amber-900">Đếm được số nhiều</h3>
+                        </div>
+                        <span class="text-xl">📚</span>
+                    </div>
+                    <div id="bucket-Np" class="flex flex-wrap gap-2 flex-1 content-start"></div>
+                </div>
+
+                <!-- Column Nu -->
+                <div onclick="handleBucketClick('Nu')" ondragover="allowDrop(event)" ondrop="dropWord(event, 'Nu')" 
+                    class="bucket-zone bg-purple-50/60 hover:bg-purple-50 border-2 border-purple-200 rounded-2xl p-4 transition cursor-pointer flex flex-col min-h-[190px]">
+                    <div class="flex items-center justify-between border-b border-purple-200 pb-2 mb-3">
+                        <div>
+                            <span class="inline-block bg-purple-600 text-white text-xs font-bold px-2 py-0.5 rounded-md mb-1">Nhóm N<sub>u</sub></span>
+                            <h3 class="font-display font-bold text-sm text-purple-900">Không đếm được</h3>
+                        </div>
+                        <span class="text-xl">🥛</span>
+                    </div>
+                    <div id="bucket-Nu" class="flex flex-wrap gap-2 flex-1 content-start"></div>
+                </div>
+            </div>
+
+            <!-- Part 1 Feedback Area (Hidden until submit) -->
+            <div id="p1-feedback" class="hidden mt-4 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-sm"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PHẦN 2: ĐIỀN A, AN, SOME HOẶC ANY                        -->
+        <!-- ========================================================= -->
+        <section class="bg-white rounded-3xl p-5 sm:p-7 card-shadow border border-slate-100">
+            <div class="flex items-start gap-3 mb-5">
+                <div class="w-10 h-10 rounded-2xl bg-indigo-100 text-indigo-600 font-display font-extrabold text-lg flex items-center justify-center shrink-0">
+                    2
+                </div>
+                <div>
+                    <h2 class="font-display font-extrabold text-lg sm:text-xl text-slate-800">Phần 2: Điền <code>a</code>, <code>an</code>, <code>some</code> hoặc <code>any</code></h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                        Chọn lượng từ thích hợp cho mỗi câu (Lưu ý câu khẳng định, phủ định, nghi vấn và câu mời).
+                    </p>
+                </div>
+            </div>
+
+            <div id="part2-container" class="space-y-3.5">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PHẦN 3: CHỌN ĐÁP ÁN ĐÚNG NHẤT (A, B HOẶC C)               -->
+        <!-- ========================================================= -->
+        <section class="bg-white rounded-3xl p-5 sm:p-7 card-shadow border border-slate-100">
+            <div class="flex items-start gap-3 mb-5">
+                <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-600 font-display font-extrabold text-lg flex items-center justify-center shrink-0">
+                    3
+                </div>
+                <div>
+                    <h2 class="font-display font-extrabold text-lg sm:text-xl text-slate-800">Phần 3: Chọn đáp án đúng nhất (A, B hoặc C)</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                        Nhấn chọn một phương án đúng nhất để hoàn thành mỗi câu dưới đây.
+                    </p>
+                </div>
+            </div>
+
+            <div id="part3-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PHẦN 4: TÌM VÀ SỬA LỖI SAI                                -->
+        <!-- ========================================================= -->
+        <section class="bg-white rounded-3xl p-5 sm:p-7 card-shadow border border-slate-100">
+            <div class="flex items-start gap-3 mb-5">
+                <div class="w-10 h-10 rounded-2xl bg-rose-100 text-rose-600 font-display font-extrabold text-lg flex items-center justify-center shrink-0">
+                    4
+                </div>
+                <div>
+                    <h2 class="font-display font-extrabold text-lg sm:text-xl text-slate-800">Phần 4: Tìm và sửa lỗi sai trong mỗi câu</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                        Bước 1: <strong>Chạm vào từ bị sai</strong> trong câu &rarr; Bước 2: <strong>Chọn hoặc nhập từ sửa đúng</strong>.
+                    </p>
+                </div>
+            </div>
+
+            <div id="part4-container" class="space-y-4">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- Bottom Action Bar -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2 pb-8">
+            <button id="submit-btn" onclick="submitQuiz()" class="w-full sm:w-auto bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 active:scale-[0.98] text-white font-display font-extrabold text-base sm:text-lg px-8 py-4 rounded-2xl shadow-lg shadow-blue-500/30 transition flex items-center justify-center gap-2.5">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>Nộp bài & Xem điểm</span>
+            </button>
+            <button onclick="resetQuiz()" class="w-full sm:w-auto bg-white hover:bg-slate-50 text-slate-700 border-2 border-slate-200 font-bold text-base px-6 py-3.5 rounded-2xl transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-rotate-right text-slate-500"></i>
+                <span>Làm lại bài</span>
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs text-slate-400 py-6 border-t border-slate-200/60 max-w-4xl mx-auto px-4">
+        <p>Bài tập tương tác Tiếng Anh - Chủ đề <strong>Lượng từ (Quantifiers)</strong> | Chương trình <em>Global Success</em></p>
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        // ==========================================
+        // 1. DỮ LIỆU BÀI TẬP (DATA)
+        // ==========================================
+        
+        // Phần 1: 12 danh từ
+        const part1Words = [
+            { id: 'w1', word: 'apple', category: 'Ns', note: 'quả táo (số ít)' },
+            { id: 'w2', word: 'milk', category: 'Nu', note: 'sữa (không đếm được)' },
+            { id: 'w3', word: 'books', category: 'Np', note: 'những quyển sách (số nhiều)' },
+            { id: 'w4', word: 'banana', category: 'Ns', note: 'quả chuối (số ít)' },
+            { id: 'w5', word: 'water', category: 'Nu', note: 'nước (không đếm được)' },
+            { id: 'w6', word: 'pens', category: 'Np', note: 'những cái bút (số nhiều)' },
+            { id: 'w7', word: 'orange', category: 'Ns', note: 'quả cam (số ít)' },
+            { id: 'w8', word: 'sugar', category: 'Nu', note: 'đường (không đếm được)' },
+            { id: 'w9', word: 'ruler', category: 'Ns', note: 'cái thước kẻ (số ít)' },
+            { id: 'w10', word: 'eggs', category: 'Np', note: 'những quả trứng (số nhiều)' },
+            { id: 'w11', word: 'rice', category: 'Nu', note: 'cơm / gạo (không đếm được)' },
+            { id: 'w12', word: 'umbrella', category: 'Ns', note: 'cái ô / dù (số ít)' }
+        ];
+
+        // Phần 2: 10 câu điền a, an, some, any
+        const part2Questions = [
+            { id: 1, before: 'There is', after: 'apple on the table.', answer: 'an', explanation: '"apple" là danh từ đếm được số ít bắt đầu bằng nguyên âm "a".' },
+            { id: 2, before: 'Would you like', after: 'orange juice?', answer: 'some', explanation: 'Câu mời lịch sự "Would you like...?" luôn dùng "some".' },
+            { id: 3, before: "I don't have", after: 'brothers or sisters.', answer: 'any', explanation: 'Câu phủ định (có "don\'t") đi với danh từ số nhiều dùng "any".' },
+            { id: 4, before: 'She has', after: 'new pencil case in her bag.', answer: 'a', explanation: '"new pencil case" là cụm danh từ số ít bắt đầu bằng phụ âm "n".' },
+            { id: 5, before: 'Are there', after: 'eggs in the fridge?', answer: 'any', explanation: 'Câu hỏi thông thường đi với danh từ số nhiều dùng "any".' },
+            { id: 6, before: 'We need', after: 'sugar to make a cake.', answer: 'some', explanation: 'Câu khẳng định đi với danh từ không đếm được ("sugar") dùng "some".' },
+            { id: 7, before: "There isn't", after: 'milk left in the bottle.', answer: 'any', explanation: 'Câu phủ định (có "isn\'t") đi với danh từ không đếm được dùng "any".' },
+            { id: 8, before: 'Can I have', after: 'water, please?', answer: 'some', explanation: 'Lời đề nghị / xin phép lịch sự ("Can I have...?") dùng "some".' },
+            { id: 9, before: 'My mother bought', after: 'bananas at the supermarket.', answer: 'some', explanation: 'Câu khẳng định đi với danh từ đếm được số nhiều ("bananas") dùng "some".' },
+            { id: 10, before: 'Is there', after: 'eraser on your desk?', answer: 'an', explanation: '"eraser" là danh từ đếm được số ít bắt đầu bằng nguyên âm "e".' }
+        ];
+
+        // Phần 3: 8 câu trắc nghiệm A, B, C
+        const part3Questions = [
+            {
+                id: 1,
+                question: 'How ________ water do you drink every day?',
+                options: [
+                    { key: 'A', text: 'many' },
+                    { key: 'B', text: 'much' },
+                    { key: 'C', text: 'a few' }
+                ],
+                answer: 'B',
+                explanation: '"water" là danh từ không đếm được nên dùng "How much" để hỏi số lượng.'
+            },
+            {
+                id: 2,
+                question: 'There are ________ students in the schoolyard.',
+                options: [
+                    { key: 'A', text: 'much' },
+                    { key: 'B', text: 'a little' },
+                    { key: 'C', text: 'a lot of' }
+                ],
+                answer: 'C',
+                explanation: 'Trong câu khẳng định, ta ưu tiên dùng "a lot of / lots of" trước danh từ số nhiều ("students").'
+            },
+            {
+                id: 3,
+                question: 'I only have ________ money in my pocket.',
+                options: [
+                    { key: 'A', text: 'a few' },
+                    { key: 'B', text: 'a little' },
+                    { key: 'C', text: 'many' }
+                ],
+                answer: 'B',
+                explanation: '"money" (tiền) là danh từ không đếm được nên dùng "a little" (một ít).'
+            },
+            {
+                id: 4,
+                question: 'How ________ books are there on the shelf?',
+                options: [
+                    { key: 'A', text: 'many' },
+                    { key: 'B', text: 'much' },
+                    { key: 'C', text: 'a little' }
+                ],
+                answer: 'A',
+                explanation: '"books" là danh từ đếm được số nhiều nên dùng "How many".'
+            },
+            {
+                id: 5,
+                question: 'She has ________ close friends at her new school.',
+                options: [
+                    { key: 'A', text: 'a little' },
+                    { key: 'B', text: 'much' },
+                    { key: 'C', text: 'a few' }
+                ],
+                answer: 'C',
+                explanation: '"friends" là danh từ đếm được số nhiều nên dùng "a few" (một vài).'
+            },
+            {
+                id: 6,
+                question: "They don't have ________ homework tonight.",
+                options: [
+                    { key: 'A', text: 'many' },
+                    { key: 'B', text: 'much' },
+                    { key: 'C', text: 'a few' }
+                ],
+                answer: 'B',
+                explanation: 'Câu phủ định + danh từ không đếm được ("homework") nên dùng "much".'
+            },
+            {
+                id: 7,
+                question: 'Would you like ________ biscuits with your tea?',
+                options: [
+                    { key: 'A', text: 'any' },
+                    { key: 'B', text: 'some' },
+                    { key: 'C', text: 'much' }
+                ],
+                answer: 'B',
+                explanation: 'Câu mời lịch sự "Would you like...?" luôn dùng "some".'
+            },
+            {
+                id: 8,
+                question: 'We saw ________ animals at the zoo yesterday.',
+                options: [
+                    { key: 'A', text: 'lots of' },
+                    { key: 'B', text: 'much' },
+                    { key: 'C', text: 'a little' }
+                ],
+                answer: 'A',
+                explanation: 'Câu khẳng định đi với danh từ đếm được số nhiều ("animals") dùng "lots of".'
+            }
+        ];
+
+        // Phần 4: 6 câu tìm và sửa lỗi sai
+        const part4Questions = [
+            {
+                id: 1,
+                tokens: ['There', 'are', 'much', 'apples', 'in', 'the', 'basket.'],
+                wrongIndex: 2, // "much"
+                wrongWord: 'much',
+                validCorrections: ['many', 'a lot of', 'lots of'],
+                suggestions: ['many', 'a lot of', 'lots of', 'some', 'a few'],
+                displayAnswer: 'many (hoặc a lot of / lots of)',
+                explanation: '"apples" là danh từ đếm được số nhiều nên không dùng "much", phải sửa thành "many" hoặc "a lot of / lots of".'
+            },
+            {
+                id: 2,
+                tokens: ['I', 'would', 'like', 'any', 'milk,', 'please.'],
+                wrongIndex: 3, // "any"
+                wrongWord: 'any',
+                validCorrections: ['some'],
+                suggestions: ['some', 'a', 'an', 'many'],
+                displayAnswer: 'some',
+                explanation: 'Câu mời/đề nghị lịch sự ("I would like...") dùng "some", không dùng "any".'
+            },
+            {
+                id: 3,
+                tokens: ['She', 'has', 'a', 'umbrella', 'in', 'her', 'bag.'],
+                wrongIndex: 2, // "a"
+                wrongWord: 'a',
+                validCorrections: ['an'],
+                suggestions: ['an', 'some', 'any', 'many'],
+                displayAnswer: 'an',
+                explanation: '"umbrella" bắt đầu bằng nguyên âm "u" nên phải dùng mạo từ "an" thay vì "a".'
+            },
+            {
+                id: 4,
+                tokens: ['Do', 'you', 'have', 'some', 'pens?'],
+                wrongIndex: 3, // "some"
+                wrongWord: 'some',
+                validCorrections: ['any'],
+                suggestions: ['any', 'a', 'an', 'much'],
+                displayAnswer: 'any',
+                explanation: 'Trong câu hỏi thông thường ("Do you have...?"), ta dùng "any" thay cho "some".'
+            },
+            {
+                id: 5,
+                tokens: ['We', 'need', 'a few', 'rice', 'for', 'dinner.'],
+                wrongIndex: 2, // "a few"
+                wrongWord: 'a few',
+                validCorrections: ['a little', 'some'],
+                suggestions: ['a little', 'some', 'many', 'a'],
+                displayAnswer: 'a little (hoặc some)',
+                explanation: '"rice" (gạo/cơm) là danh từ không đếm được nên dùng "a little" hoặc "some", không dùng "a few".'
+            },
+            {
+                id: 6,
+                tokens: ['There', 'is', 'a little', 'chairs', 'in', 'the', 'room.'],
+                wrongIndex: 2, // "a little"
+                wrongWord: 'a little',
+                validCorrections: ['a few', 'some'],
+                suggestions: ['a few', 'some', 'much', 'an'],
+                displayAnswer: 'a few (hoặc some)',
+                explanation: '"chairs" là danh từ đếm được số nhiều nên phải dùng "a few" hoặc "some", không dùng "a little".'
+            }
+        ];
+
+        // ==========================================
+        // 2. TRẠNG THÁI ỨNG DỤNG (STATE)
+        // ==========================================
+        let state = {
+            submitted: false,
+            selectedWordId: null, // For tap-to-place in Part 1
+            p1Placements: {}, // { wordId: 'Ns' | 'Np' | 'Nu' }
+            p2Answers: {},    // { qId: 'a' | 'an' | 'some' | 'any' }
+            p3Answers: {},    // { qId: 'A' | 'B' | 'C' }
+            p4Answers: {}     // { qId: { selectedIndex: number|null, correction: string } }
+        };
+
+        // ==========================================
+        // 3. KHỞI TẠO & RENDER GIAO DIỆN
+        // ==========================================
+        function initApp() {
+            // Initialize empty state for Part 4
+            part4Questions.forEach(q => {
+                state.p4Answers[q.id] = { selectedIndex: null, correction: '' };
+            });
+
+            renderPart1();
+            renderPart2();
+            renderPart3();
+            renderPart4();
+            updateProgress();
+        }
+
+        // --- Render Part 1 ---
+        function renderPart1() {
+            const bankEl = document.getElementById('word-bank');
+            const nsEl = document.getElementById('bucket-Ns');
+            const npEl = document.getElementById('bucket-Np');
+            const nuEl = document.getElementById('bucket-Nu');
+
+            bankEl.innerHTML = '';
+            nsEl.innerHTML = '';
+            npEl.innerHTML = '';
+            nuEl.innerHTML = '';
+
+            let placedCount = 0;
+
+            part1Words.forEach(item => {
+                const placement = state.p1Placements[item.id];
+                const chip = document.createElement('div');
+                
+                let baseClasses = 'word-chip px-3.5 py-1.5 rounded-xl font-bold text-sm shadow-sm border-2 cursor-pointer flex items-center gap-1.5 ';
+                
+                if (!state.submitted) {
+                    if (state.selectedWordId === item.id) {
+                        baseClasses += 'bg-blue-600 text-white border-blue-700 selected-chip scale-105';
+                    } else if (placement) {
+                        baseClasses += 'bg-white text-slate-800 border-slate-300 hover:border-blue-400';
+                    } else {
+                        baseClasses += 'bg-white text-blue-700 border-blue-200 hover:border-blue-500 hover:bg-blue-50';
+                    }
+                } else {
+                    // Graded state
+                    const isCorrect = placement === item.category;
+                    if (isCorrect) {
+                        baseClasses += 'bg-emerald-100 text-emerald-800 border-emerald-500';
+                    } else {
+                        baseClasses += 'bg-rose-100 text-rose-800 border-rose-500';
+                    }
+                }
+
+                chip.className = baseClasses;
+                chip.draggable = !state.submitted;
+                chip.dataset.id = item.id;
+
+                // Drag event
+                chip.ondragstart = (e) => {
+                    if (state.submitted) return;
+                    e.dataTransfer.setData('text/plain', item.id);
+                    state.selectedWordId = item.id;
+                };
+
+                // Click/Tap event
+                chip.onclick = (e) => {
+                    e.stopPropagation();
+                    if (state.submitted) return;
+                    if (placement) {
+                        // Return to word bank if clicked while inside a bucket
+                        delete state.p1Placements[item.id];
+                        state.selectedWordId = null;
+                    } else {
+                        // Toggle selection
+                        state.selectedWordId = (state.selectedWordId === item.id) ? null : item.id;
+                    }
+                    renderPart1();
+                    updateProgress();
+                };
+
+                let iconHtml = '';
+                if (state.submitted) {
+                    const isCorrect = placement === item.category;
+                    iconHtml = isCorrect 
+                        ? '<i class="fa-solid fa-circle-check text-emerald-600"></i>' 
+                        : `<i class="fa-solid fa-circle-xmark text-rose-600"></i><span class="text-[10px] bg-rose-200 px-1 rounded">(${item.category})</span>`;
+                } else if (placement) {
+                    iconHtml = '<i class="fa-solid fa-xmark text-slate-400 text-xs ml-1"></i>';
+                }
+
+                chip.innerHTML = `<span>${item.word}</span>${iconHtml}`;
+
+                if (placement === 'Ns') {
+                    nsEl.appendChild(chip);
+                    placedCount++;
+                } else if (placement === 'Np') {
+                    npEl.appendChild(chip);
+                    placedCount++;
+                } else if (placement === 'Nu') {
+                    nuEl.appendChild(chip);
+                    placedCount++;
+                } else {
+                    bankEl.appendChild(chip);
+                }
+            });
+
+            const remaining = part1Words.length - placedCount;
+            document.getElementById('p1-remaining').textContent = remaining > 0 ? `Còn lại: ${remaining} từ` : 'Đã xếp hết 12 từ ✓';
+        }
+
+        function allowDrop(e) {
+            e.preventDefault();
+        }
+
+        function dropWord(e, targetCategory) {
+            e.preventDefault();
+            if (state.submitted) return;
+            const wordId = e.dataTransfer.getData('text/plain') || state.selectedWordId;
+            if (!wordId) return;
+
+            if (targetCategory === 'bank') {
+                delete state.p1Placements[wordId];
+            } else {
+                state.p1Placements[wordId] = targetCategory;
+            }
+            state.selectedWordId = null;
+            renderPart1();
+            updateProgress();
+        }
+
+        function handleBucketClick(targetCategory) {
+            if (state.submitted) return;
+            if (state.selectedWordId) {
+                state.p1Placements[state.selectedWordId] = targetCategory;
+                state.selectedWordId = null;
+                renderPart1();
+                updateProgress();
+            }
+        }
+
+        // --- Render Part 2 ---
+        function renderPart2() {
+            const container = document.getElementById('part2-container');
+            container.innerHTML = '';
+            const choices = ['a', 'an', 'some', 'any'];
+
+            part2Questions.forEach(q => {
+                const userAns = state.p2Answers[q.id] || '';
+                const isCorrect = userAns === q.answer;
+
+                let cardBorder = 'border-slate-200 bg-slate-50/50';
+                if (state.submitted) {
+                    cardBorder = isCorrect ? 'border-emerald-300 bg-emerald-50/40' : 'border-rose-300 bg-rose-50/40';
+                }
+
+                const buttonsHtml = choices.map(choice => {
+                    let btnClass = 'px-3 py-1 rounded-lg text-xs sm:text-sm font-bold border transition ';
+                    if (!state.submitted) {
+                        if (userAns === choice) {
+                            btnClass += 'bg-indigo-600 text-white border-indigo-600 shadow-sm';
+                        } else {
+                            btnClass += 'bg-white text-slate-600 border-slate-300 hover:border-indigo-400 hover:text-indigo-600';
+                        }
+                    } else {
+                        if (choice === q.answer) {
+                            btnClass += 'bg-emerald-600 text-white border-emerald-600';
+                        } else if (userAns === choice && choice !== q.answer) {
+                            btnClass += 'bg-rose-500 text-white border-rose-500 line-through';
+                        } else {
+                            btnClass += 'bg-white/60 text-slate-400 border-slate-200 opacity-60';
+                        }
+                    }
+
+                    return `<button type="button" onclick="selectPart2(${q.id}, '${choice}')" ${state.submitted ? 'disabled' : ''} class="${btnClass}">${choice}</button>`;
+                }).join('');
+
+                const blankDisplay = userAns 
+                    ? `<span class="inline-block min-w-[54px] text-center font-extrabold px-2 py-0.5 rounded-md mx-1 ${state.submitted ? (isCorrect ? 'bg-emerald-200 text-emerald-900' : 'bg-rose-200 text-rose-900') : 'bg-indigo-100 text-indigo-800'}">${userAns}</span>`
+                    : `<span class="inline-block min-w-[54px] text-center text-slate-400 border-b-2 border-dashed border-slate-400 mx-1">____</span>`;
+
+                const feedbackHtml = state.submitted ? `
+                    <div class="mt-2.5 pt-2.5 border-t ${isCorrect ? 'border-emerald-200 text-emerald-800' : 'border-rose-200 text-rose-800'} text-xs sm:text-sm flex items-start gap-2">
+                        <i class="fa-solid ${isCorrect ? 'fa-circle-check text-emerald-600' : 'fa-circle-xmark text-rose-600'} mt-0.5"></i>
+                        <div>
+                            <span class="font-bold">${isCorrect ? 'Chính xác!' : `Chưa đúng (Đáp án: ${q.answer}).`}</span>
+                            <span class="text-slate-600"> ${q.explanation}</span>
+                        </div>
+                    </div>
+                ` : '';
+
+                const itemDiv = document.createElement('div');
+                itemDiv.className = `p-4 rounded-2xl border-2 transition ${cardBorder}`;
+                itemDiv.innerHTML = `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="text-sm sm:text-base font-medium text-slate-800">
+                            <span class="inline-block w-6 font-bold text-indigo-600">${q.id}.</span>
+                            <span>${q.before}</span>
+                            ${blankDisplay}
+                            <span>${q.after}</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0 pl-6 sm:pl-0">
+                            ${buttonsHtml}
+                        </div>
+                    </div>
+                    ${feedbackHtml}
+                `;
+                container.appendChild(itemDiv);
+            });
+        }
+
+        function selectPart2(qId, choice) {
+            if (state.submitted) return;
+            state.p2Answers[qId] = choice;
+            renderPart2();
+            updateProgress();
+        }
+
+        // --- Render Part 3 ---
+        function renderPart3() {
+            const container = document.getElementById('part3-container');
+            container.innerHTML = '';
+
+            part3Questions.forEach(q => {
+                const userAns = state.p3Answers[q.id] || '';
+                const isCorrect = userAns === q.answer;
+
+                let cardBorder = 'border-slate-200 bg-slate-50/40';
+                if (state.submitted) {
+                    cardBorder = isCorrect ? 'border-emerald-300 bg-emerald-50/40' : 'border-rose-300 bg-rose-50/40';
+                }
+
+                const optionsHtml = q.options.map(opt => {
+                    let optClass = 'w-full text-left px-3.5 py-2.5 rounded-xl border-2 text-xs sm:text-sm font-semibold transition flex items-center justify-between ';
+                    if (!state.submitted) {
+                        if (userAns === opt.key) {
+                            optClass += 'bg-emerald-600 text-white border-emerald-600 shadow-sm';
+                        } else {
+                            optClass += 'bg-white text-slate-700 border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/50';
+                        }
+                    } else {
+                        if (opt.key === q.answer) {
+                            optClass += 'bg-emerald-100 text-emerald-900 border-emerald-500 font-bold';
+                        } else if (userAns === opt.key && opt.key !== q.answer) {
+                            optClass += 'bg-rose-100 text-rose-900 border-rose-500';
+                        } else {
+                            optClass += 'bg-white/60 text-slate-400 border-slate-200 opacity-60';
+                        }
+                    }
+
+                    let badge = '';
+                    if (state.submitted) {
+                        if (opt.key === q.answer) badge = '<i class="fa-solid fa-circle-check text-emerald-600"></i>';
+                        else if (userAns === opt.key) badge = '<i class="fa-solid fa-circle-xmark text-rose-600"></i>';
+                    }
+
+                    return `
+                        <button type="button" onclick="selectPart3(${q.id}, '${opt.key}')" ${state.submitted ? 'disabled' : ''} class="${optClass}">
+                            <span><strong class="mr-1.5">${opt.key}.</strong> ${opt.text}</span>
+                            ${badge}
+                        </button>
+                    `;
+                }).join('');
+
+                const feedbackHtml = state.submitted ? `
+                    <div class="mt-3 pt-2.5 border-t ${isCorrect ? 'border-emerald-200 text-emerald-800' : 'border-rose-200 text-rose-800'} text-xs flex items-start gap-2">
+                        <i class="fa-solid ${isCorrect ? 'fa-circle-check text-emerald-600' : 'fa-circle-xmark text-rose-600'} mt-0.5"></i>
+                        <div>
+                            <span class="font-bold">${isCorrect ? 'Đúng!' : `Sai (Chọn ${q.answer}).`}</span>
+                            <span class="text-slate-600"> ${q.explanation}</span>
+                        </div>
+                    </div>
+                ` : '';
+
+                const card = document.createElement('div');
+                card.className = `p-4 rounded-2xl border-2 flex flex-col justify-between transition ${cardBorder}`;
+                card.innerHTML = `
+                    <div>
+                        <p class="font-bold text-sm sm:text-base text-slate-800 mb-3">
+                            <span class="text-emerald-600 mr-1">${q.id}.</span> ${q.question}
+                        </p>
+                        <div class="space-y-2">
+                            ${optionsHtml}
+                        </div>
+                    </div>
+                    ${feedbackHtml}
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function selectPart3(qId, key) {
+            if (state.submitted) return;
+            state.p3Answers[qId] = key;
+            renderPart3();
+            updateProgress();
+        }
+
+        // --- Render Part 4 ---
+        function renderPart4() {
+            const container = document.getElementById('part4-container');
+            container.innerHTML = '';
+
+            part4Questions.forEach(q => {
+                const ansObj = state.p4Answers[q.id];
+                const isWordCorrect = ansObj.selectedIndex === q.wrongIndex;
+                const cleanCorrection = ansObj.correction.trim().toLowerCase();
+                const isFixCorrect = q.validCorrections.includes(cleanCorrection);
+                const isFullyCorrect = isWordCorrect && isFixCorrect;
+
+                let cardBorder = 'border-slate-200 bg-slate-50/50';
+                if (state.submitted) {
+                    cardBorder = isFullyCorrect ? 'border-emerald-300 bg-emerald-50/40' : 'border-rose-300 bg-rose-50/40';
+                }
+
+                // Render clickable sentence tokens
+                const tokensHtml = q.tokens.map((token, idx) => {
+                    let tokenClass = 'px-2.5 py-1 rounded-lg font-semibold text-sm sm:text-base transition border-2 ';
+                    if (!state.submitted) {
+                        if (ansObj.selectedIndex === idx) {
+                            tokenClass += 'bg-rose-500 text-white border-rose-600 shadow-sm line-through decoration-2';
+                        } else {
+                            tokenClass += 'bg-white text-slate-800 border-slate-200 hover:border-rose-400 hover:bg-rose-50 cursor-pointer';
+                        }
+                    } else {
+                        if (idx === q.wrongIndex) {
+                            tokenClass += 'bg-rose-100 text-rose-800 border-rose-500 line-through font-bold';
+                        } else if (ansObj.selectedIndex === idx && idx !== q.wrongIndex) {
+                            tokenClass += 'bg-amber-100 text-amber-800 border-amber-400';
+                        } else {
+                            tokenClass += 'bg-white/70 text-slate-600 border-transparent';
+                        }
+                    }
+
+                    return `<button type="button" onclick="selectPart4Token(${q.id}, ${idx})" ${state.submitted ? 'disabled' : ''} class="${tokenClass}">${token}</button>`;
+                }).join(' ');
+
+                // Quick suggestion pills + text input
+                const selectedTokenText = ansObj.selectedIndex !== null ? q.tokens[ansObj.selectedIndex] : null;
+                
+                const suggestionPills = q.suggestions.map(sug => {
+                    const isSelectedSug = cleanCorrection === sug.toLowerCase();
+                    let pillClass = 'px-2.5 py-1 rounded-lg text-xs font-bold border transition ';
+                    if (isSelectedSug) {
+                        pillClass += 'bg-blue-600 text-white border-blue-600';
+                    } else {
+                        pillClass += 'bg-white text-slate-600 border-slate-300 hover:border-blue-400';
+                    }
+                    return `<button type="button" onclick="setPart4Correction(${q.id}, '${sug}')" ${state.submitted ? 'disabled' : ''} class="${pillClass}">${sug}</button>`;
+                }).join('');
+
+                const feedbackHtml = state.submitted ? `
+                    <div class="mt-3 pt-2.5 border-t ${isFullyCorrect ? 'border-emerald-200 text-emerald-800' : 'border-rose-200 text-rose-800'} text-xs sm:text-sm flex items-start gap-2">
+                        <i class="fa-solid ${isFullyCorrect ? 'fa-circle-check text-emerald-600' : 'fa-circle-xmark text-rose-600'} mt-0.5"></i>
+                        <div>
+                            <span class="font-bold">${isFullyCorrect ? 'Hoàn hảo!' : `Sửa đúng: "${q.wrongWord}" &rarr; "${q.displayAnswer}".`}</span>
+                            <span class="text-slate-600"> ${q.explanation}</span>
+                        </div>
+                    </div>
+                ` : '';
+
+                const card = document.createElement('div');
+                card.className = `p-4 rounded-2xl border-2 transition ${cardBorder}`;
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center gap-1.5 mb-3">
+                        <span class="font-extrabold text-rose-600 mr-1">${q.id}.</span>
+                        ${tokensHtml}
+                    </div>
+                    
+                    <div class="bg-white p-3 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="text-xs sm:text-sm">
+                            ${selectedTokenText 
+                                ? `<span class="text-slate-600">Từ sai đã chọn: <strong class="text-rose-600 bg-rose-50 px-2 py-0.5 rounded">${selectedTokenText}</strong> &rarr; Sửa thành:</span>` 
+                                : `<span class="text-slate-400 italic"><i class="fa-solid fa-hand-pointer mr-1"></i> Hãy chạm vào từ bị sai ở câu trên trước...</span>`
+                            }
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            ${suggestionPills}
+                            <input type="text" value="${ansObj.correction}" oninput="setPart4Correction(${q.id}, this.value, true)" 
+                                placeholder="Hoặc gõ từ..." ${state.submitted ? 'disabled' : ''}
+                                class="w-28 px-2.5 py-1 text-xs font-bold border border-slate-300 rounded-lg focus:border-blue-500 focus:outline-none">
+                        </div>
+                    </div>
+                    ${feedbackHtml}
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function selectPart4Token(qId, idx) {
+            if (state.submitted) return;
+            state.p4Answers[qId].selectedIndex = idx;
+            renderPart4();
+            updateProgress();
+        }
+
+        function setPart4Correction(qId, val, fromInput = false) {
+            if (state.submitted) return;
+            state.p4Answers[qId].correction = val;
+            if (!fromInput) {
+                renderPart4();
+            }
+            updateProgress();
+        }
+
+        // ==========================================
+        // 4. TIẾN ĐỘ, CHẤM ĐIỂM & CHIA SẺ
+        // ==========================================
+        function updateProgress() {
+            const p1Done = Object.keys(state.p1Placements).length; // max 12
+            const p2Done = Object.keys(state.p2Answers).length;    // max 10
+            const p3Done = Object.keys(state.p3Answers).length;    // max 8
+            let p4Done = 0;                                        // max 6
+            part4Questions.forEach(q => {
+                const a = state.p4Answers[q.id];
+                if (a.selectedIndex !== null && a.correction.trim() !== '') {
+                    p4Done++;
+                }
+            });
+
+            const totalDone = p1Done + p2Done + p3Done + p4Done;
+            const totalItems = 36;
+            const pct = Math.round((totalDone / totalItems) * 100);
+
+            document.getElementById('progress-text').textContent = `${totalDone} / ${totalItems} câu`;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+        }
+
+        function submitQuiz() {
+            if (state.submitted) return;
+
+            // Check if user answered at least something, otherwise gently prompt
+            const totalAnswered = Object.keys(state.p1Placements).length + 
+                                  Object.keys(state.p2Answers).length + 
+                                  Object.keys(state.p3Answers).length +
+                                  Object.values(state.p4Answers).filter(a => a.selectedIndex !== null && a.correction.trim() !== '').length;
+
+            if (totalAnswered === 0) {
+                showToast('Em hãy làm ít nhất một vài câu trước khi nộp bài nhé!', 'warning');
+                return;
+            }
+
+            state.submitted = true;
+
+            // Calculate score (36 total items)
+            let correctCount = 0;
+
+            // Part 1 (12 items)
+            part1Words.forEach(w => {
+                if (state.p1Placements[w.id] === w.category) correctCount++;
+            });
+
+            // Part 2 (10 items)
+            part2Questions.forEach(q => {
+                if (state.p2Answers[q.id] === q.answer) correctCount++;
+            });
+
+            // Part 3 (8 items)
+            part3Questions.forEach(q => {
+                if (state.p3Answers[q.id] === q.answer) correctCount++;
+            });
+
+            // Part 4 (6 items - requires both wrong word identified and valid correction)
+            part4Questions.forEach(q => {
+                const ans = state.p4Answers[q.id];
+                const isWordOk = ans.selectedIndex === q.wrongIndex;
+                const isFixOk = q.validCorrections.includes(ans.correction.trim().toLowerCase());
+                if (isWordOk && isFixOk) correctCount++;
+            });
+
+            const totalItems = 36;
+            const scoreTen = ((correctCount / totalItems) * 10).toFixed(1);
+
+            // Re-render all sections in graded mode
+            renderPart1();
+            renderPart2();
+            renderPart3();
+            renderPart4();
+
+            // Render Part 1 detailed answer key summary
+            const p1FeedbackEl = document.getElementById('p1-feedback');
+            p1FeedbackEl.classList.remove('hidden');
+            p1FeedbackEl.innerHTML = `
+                <p class="font-bold text-slate-800 mb-1.5"><i class="fa-solid fa-key text-blue-600 mr-1"></i> Đáp án phân loại chuẩn:</p>
+                <ul class="space-y-1 text-xs sm:text-sm text-slate-700">
+                    <li><strong class="text-emerald-700">• Danh từ đếm được số ít (N<sub>s</sub>):</strong> apple, banana, orange, ruler, umbrella.</li>
+                    <li><strong class="text-amber-700">• Danh từ đếm được số nhiều (N<sub>p</sub>):</strong> books, pens, eggs.</li>
+                    <li><strong class="text-purple-700">• Danh từ không đếm được (N<sub>u</sub>):</strong> milk, water, sugar, rice.</li>
+                </ul>
+            `;
+
+            // Update Result Banner
+            const studentName = document.getElementById('student-name').value.trim();
+            document.getElementById('result-student-name').textContent = studentName 
+                ? `Kết quả của: ${studentName}` 
+                : 'Chúc mừng em đã hoàn thành bài tập!';
+
+            document.getElementById('score-ten').textContent = scoreTen;
+            document.getElementById('score-raw').textContent = `Đúng ${correctCount}/${totalItems} ý`;
+
+            let feedbackMsg = '';
+            if (scoreTen >= 9) {
+                feedbackMsg = 'Xuất sắc! Em đã nắm rất vững cách dùng các lượng từ trong tiếng Anh.';
+                triggerConfetti();
+            } else if (scoreTen >= 7) {
+                feedbackMsg = 'Làm tốt lắm! Em hãy xem lại một vài câu sai bên dưới để đạt điểm tuyệt đối nhé.';
+                triggerConfetti();
+            } else if (scoreTen >= 5) {
+                feedbackMsg = 'Khá tốt! Em hãy mở "Bảng tóm tắt" ở góc trên để ôn lại quy tắc và thử làm lại nhé.';
+            } else {
+                feedbackMsg = 'Cố gắng lên nhé! Em hãy đọc kỹ giải thích từng câu bên dưới và bấm "Làm lại bài" để luyện tập thêm.';
+            }
+            document.getElementById('result-feedback').textContent = feedbackMsg;
+
+            const banner = document.getElementById('result-banner');
+            banner.classList.remove('hidden');
+            banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            // Disable submit button
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        }
+
+        function resetQuiz() {
+            state = {
+                submitted: false,
+                selectedWordId: null,
+                p1Placements: {},
+                p2Answers: {},
+                p3Answers: {},
+                p4Answers: {}
+            };
+            part4Questions.forEach(q => {
+                state.p4Answers[q.id] = { selectedIndex: null, correction: '' };
+            });
+
+            document.getElementById('result-banner').classList.add('hidden');
+            document.getElementById('p1-feedback').classList.add('hidden');
+
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+
+            renderPart1();
+            renderPart2();
+            renderPart3();
+            renderPart4();
+            updateProgress();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast('Đã làm mới bài tập. Chúc em làm bài thật tốt!', 'info');
+        }
+
+        function toggleCheatSheet() {
+            const sheet = document.getElementById('cheat-sheet');
+            sheet.classList.toggle('hidden');
+        }
+
+        // Clipboard helper using execCommand for iframe compatibility
+        function copyToClipboard(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                return true;
+            } catch (err) {
+                return false;
+            } finally {
+                document.body.removeChild(textarea);
+            }
+        }
+
+        function shareQuiz() {
+            const url = window.location.href;
+            if (copyToClipboard(url)) {
+                showToast('Đã sao chép đường link bài tập! Bạn có thể dán để gửi cho học sinh.', 'success');
+            } else {
+                showToast('Không thể tự động sao chép, vui lòng sao chép link trên thanh địa chỉ.', 'warning');
+            }
+        }
+
+        function copyResultSummary() {
+            const name = document.getElementById('student-name').value.trim() || 'Học sinh';
+            const score = document.getElementById('score-ten').textContent;
+            const raw = document.getElementById('score-raw').textContent;
+            const summary = `📊 KẾT QUẢ BÀI TẬP LƯỢNG TỪ (QUANTIFIERS)\n👤 Học sinh: ${name}\n⭐ Điểm số: ${score}/10 (${raw})`;
+            
+            if (copyToClipboard(summary)) {
+                showToast('Đã sao chép kết quả bài làm để gửi cho giáo viên/phụ huynh!', 'success');
+            }
+        }
+
+        // Custom Toast Notification (No alert())
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const colors = {
+                success: 'bg-emerald-600 text-white border-emerald-700',
+                warning: 'bg-amber-500 text-slate-900 border-amber-600',
+                info: 'bg-slate-800 text-white border-slate-900'
+            };
+
+            const icons = {
+                success: 'fa-circle-check',
+                warning: 'fa-triangle-exclamation',
+                info: 'fa-circle-info'
+            };
+
+            toast.className = `${colors[type]} border px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-semibold flex items-center gap-2.5 pointer-events-auto transform transition-all duration-300 translate-y-0 opacity-100`;
+            toast.innerHTML = `
+                <i class="fa-solid ${icons[type]} text-base"></i>
+                <span class="flex-1">${message}</span>
+            `;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        function triggerConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 80,
+                    spread: 70,
+                    origin: { y: 0.6 }
+                });
+            }
+        }
+
+        // Start app on load
+        window.onload = initApp;
+    </script>
+</body>
+</html>
